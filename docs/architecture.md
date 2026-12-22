@@ -6,6 +6,11 @@ Provide document, chunking, embedding, retrieval, reranking, provenance, and gen
 
 This repository owns the named boundary above. It depends on `orbit-ai` for shared AI contracts when needed and must not copy those contracts into a private parallel namespace. Provider-specific behavior, credentials, transport details, and vendor error translation belong in provider adapters.
 
+The current implementation defines bounded `SourceDocument`, `DocumentChunk`, `TextEmbedding`,
+`RetrievalQuery`, `RetrievalHit`, and `RetrievalResult` models. `CharacterChunker` uses half-open
+Python character offsets and explicit overlap. `TextEmbedder`, `Retriever`, and `Reranker` are
+structural integration points; no storage or vendor implementation is bundled.
+
 ## Contract principles
 
 - Use typed, validated Pydantic v2 models at public data boundaries where validation is required.

@@ -12,11 +12,11 @@ See [the architecture guide](docs/architecture.md) for ownership, contracts, sec
 
 ## Status
 
-This repository is in pre-alpha development. The README and architecture guide define the intended boundary; they do not claim that every listed capability is implemented. Release notes and tests identify the behavior that is available in each version.
+This repository is in pre-alpha development. The initial version provides bounded Pydantic document, chunk, embedding, and retrieval types; deterministic character-window chunking; and structural embedding, retriever, and reranker protocols. It does not include a vector database, provider SDK, or live model pipeline.
 
 ## Installation
 
-The package is published independently and targets Python 3.11 through 3.14. Installation instructions will be finalized with the first published pre-release. Until then, use an editable checkout in a local Orbit workspace.
+The package depends on `orbit-ai` and targets Python 3.11 through 3.14. Use `orbit-vector` or `orbit-search` through an adapter when you need storage or retrieval backends; Orbit AI RAG does not duplicate those packages.
 
 ## Development
 

@@ -13,4 +13,37 @@
 # limitations under the License.
 """Composable retrieval-augmented generation building blocks for Orbit AI."""
 
+from orbit_ai_rag.models import (
+    ChunkingOptions,
+    DocumentChunk,
+    RetrievalHit,
+    RetrievalQuery,
+    RetrievalResult,
+    SourceDocument,
+    TextEmbedding,
+)
+from orbit_ai_rag.pipeline import (
+    CharacterChunker,
+    DocumentChunker,
+    Reranker,
+    Retriever,
+    TextEmbedder,
+)
+
 __version__ = "0.1.0a1"
+
+__all__ = [
+    "CharacterChunker",
+    "ChunkingOptions",
+    "DocumentChunk",
+    "DocumentChunker",
+    "Reranker",
+    "RetrievalHit",
+    "RetrievalQuery",
+    "RetrievalResult",
+    "Retriever",
+    "SourceDocument",
+    "TextEmbedder",
+    "TextEmbedding",
+    "__version__",
+]
