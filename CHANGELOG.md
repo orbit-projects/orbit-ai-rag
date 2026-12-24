@@ -4,6 +4,10 @@ All notable changes to `orbit-ai-rag` are documented here.
 
 ## [0.1.0a1] - Unreleased
 
+### Changed
+
+- Point package metadata source, issue, and documentation links to the Orbit Projects repository.
+
 ### Added
 
 - Added a deterministic character-chunking example and clarified its offset and provider limits.
