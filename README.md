@@ -16,11 +16,21 @@ This repository is in pre-alpha development. The initial version provides bounde
 
 ## Installation
 
-The package depends on `orbit-ai` and targets Python 3.11 through 3.14. Use `orbit-vector` or `orbit-search` through an adapter when you need storage or retrieval backends; Orbit AI RAG does not duplicate those packages.
+The package depends on `orbit-ai` and targets Python 3.11 through 3.14. It is currently available
+from the Orbit workspace rather than PyPI. From the workspace root, install both local projects:
+
+```bash
+python -m pip install -e ./orbit-ai -e ./orbit-ai-rag
+```
+
+Use `orbit-vector` or `orbit-search` through an adapter when you need storage or retrieval
+backends; Orbit AI RAG does not duplicate those packages.
 
 ## Development
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before making changes. Use deterministic local tests by default. Provider calls, model downloads, paid APIs, and external services must remain opt-in.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [development guide](docs/development.md) before
+making changes. Use deterministic local tests by default. Provider calls, model downloads, paid
+APIs, and external services must remain opt-in.
 
 ## Security and license
 

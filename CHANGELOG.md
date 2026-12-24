@@ -6,6 +6,8 @@ All notable changes to `orbit-ai-rag` are documented here.
 
 ### Added
 
+- Added a development guide covering CI checks, contract compatibility, security, and releases.
+- Documented workspace installation and clarified that the package is not currently on PyPI.
 - Established the initial repository boundary and development policy.
 - Added bounded Pydantic document, chunk, embedding, query, retrieval, and ranking contracts.
 - Added deterministic overlapping character chunking and embedding, retriever, and reranker protocols.
