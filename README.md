@@ -26,6 +26,29 @@ python -m pip install -e ./orbit-ai -e ./orbit-ai-rag
 Use `orbit-vector` or `orbit-search` through an adapter when you need storage or retrieval
 backends; Orbit AI RAG does not duplicate those packages.
 
+## Deterministic chunking example
+
+The implemented chunker splits text by Python character offsets. It does not tokenize text or call
+an embedding model:
+
+```python
+from orbit_ai_rag import CharacterChunker, ChunkingOptions, SourceDocument
+
+document = SourceDocument(
+    document_id="guide",
+    source_uri="file:///docs/guide.txt",
+    content="Orbit keeps retrieval contracts separate from provider implementations.",
+    metadata={"format": "text"},
+)
+chunker = CharacterChunker(ChunkingOptions(chunk_size=32, overlap=4))
+
+for chunk in chunker.split(document):
+    print(chunk.index, chunk.start_offset, chunk.end_offset, chunk.text)
+```
+
+Offsets are half-open (`start_offset` is included and `end_offset` is excluded), and metadata and
+document identity are preserved on each chunk. Use an adapter for embeddings and storage.
+
 ## Development
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [development guide](docs/development.md) before

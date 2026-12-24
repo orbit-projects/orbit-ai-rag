@@ -6,6 +6,7 @@ All notable changes to `orbit-ai-rag` are documented here.
 
 ### Added
 
+- Added a deterministic character-chunking example and clarified its offset and provider limits.
 - Added a development guide covering CI checks, contract compatibility, security, and releases.
 - Documented workspace installation and clarified that the package is not currently on PyPI.
 - Established the initial repository boundary and development policy.
