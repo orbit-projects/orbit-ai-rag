@@ -1,6 +1,8 @@
 # Contributing to Orbit AI Rag
 
-Read the [project overview](README.md) and [architecture guide](docs/architecture.md) before changing public behavior. Keep changes within this repository's ownership boundary.
+Read the [project overview](README.md), [architecture guide](docs/architecture.md), and
+[development guide](docs/development.md) before changing public behavior. Keep changes within this
+repository's ownership boundary.
 
 ## Development
 
@@ -13,10 +15,12 @@ python -m pip install -e ./orbit-ai -e './orbit-ai-rag[dev]'
 Then run from this repository:
 
 ```bash
-python -m pytest
+python -m pytest -q
 python -m ruff check src tests
 python -m ruff format --check src tests
+python -m mypy
 python -m build
+pip-audit --skip-editable --progress-spinner off
 ```
 
 Default tests must use deterministic fakes and local clients. Tests that need credentials, external providers, large model downloads, or paid services must be opt-in and documented.
