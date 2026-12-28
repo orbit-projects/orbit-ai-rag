@@ -4,12 +4,14 @@
 
 Provide document, chunking, embedding, retrieval, reranking, provenance, and generation composition contracts. Reuse orbit-vector and orbit-search instead of implementing storage backends.
 
-This repository owns the named boundary above. It depends on `orbit-ai` for shared AI contracts when needed and must not copy those contracts into a private parallel namespace. Provider-specific behavior, credentials, transport details, and vendor error translation belong in provider adapters.
+The current package does not import or depend on `orbit-ai`; it owns the provider-neutral document,
+embedding, and retrieval models and protocols listed above. Provider-specific behavior, credentials,
+transport details, and vendor error translation belong in provider adapters.
 
 The current implementation defines bounded `SourceDocument`, `DocumentChunk`, `TextEmbedding`,
 `RetrievalQuery`, `RetrievalHit`, and `RetrievalResult` models. `CharacterChunker` uses half-open
 Python character offsets and explicit overlap. `TextEmbedder`, `Retriever`, and `Reranker` are
-structural integration points; no storage or vendor implementation is bundled.
+structural integration points; no generation pipeline, storage or vendor implementation is bundled.
 
 ## Contract principles
 

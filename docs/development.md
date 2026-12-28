@@ -7,13 +7,13 @@ translation in their respective adapters.
 
 ## Environment
 
-Use Python 3.11 through 3.14. From the Orbit workspace root, install the sibling contracts package
-and this package with its development tools:
+Use Python 3.11 through 3.14. From the Orbit workspace root, install this package with its
+development tools:
 
 ```bash
 python -m pip install --upgrade pip
 python -m pip install 'setuptools>=84.1,<85'
-python -m pip install -e ./orbit-ai -e './orbit-ai-rag[dev]'
+python -m pip install -e './orbit-ai-rag[dev]'
 ```
 
 Run the same checks used by CI from the `orbit-ai-rag` directory:

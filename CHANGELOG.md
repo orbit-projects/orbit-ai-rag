@@ -6,6 +6,8 @@ All notable changes to `orbit-ai-rag` are documented here.
 
 ### Changed
 
+- Clarified that generation and provider/storage integrations are deferred and removed the unused
+  `orbit-ai` runtime dependency and CI checkout.
 - Point package metadata source, issue, and documentation links to the Orbit Projects repository.
 
 ### Added
