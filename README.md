@@ -6,8 +6,8 @@ Composable retrieval-augmented generation building blocks for Orbit AI.
 
 Provide bounded document, chunk, embedding, and retrieval models; deterministic character-window
 chunking; and structural embedding, retrieval, and reranking protocols. Generation composition,
-provider adapters, and storage integrations are deferred. Reuse `orbit-vector` and `orbit-search`
-for storage backends.
+provider adapters, and storage integrations are deferred. Use `orbit-vector` and `orbit-search`
+when an application needs storage backends.
 
 ## Architecture
 
@@ -19,12 +19,8 @@ This repository is in pre-alpha development. The initial version provides bounde
 
 ## Installation
 
-The package targets Python 3.11 through 3.14 and is currently available from the Orbit workspace
-rather than PyPI. From the workspace root, install the local project:
-
-```bash
-python -m pip install -e ./orbit-ai-rag
-```
+The package supports Python 3.11 through 3.14 and depends on Pydantic. Resolve it through the
+package source selected for your application.
 
 Use `orbit-vector` or `orbit-search` through an adapter when you need storage or retrieval
 backends; Orbit AI RAG does not duplicate those packages.

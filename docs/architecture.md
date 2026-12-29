@@ -2,7 +2,9 @@
 
 ## Purpose and ownership
 
-Provide document, chunking, embedding, retrieval, reranking, provenance, and generation composition contracts. Reuse orbit-vector and orbit-search instead of implementing storage backends.
+Provide document, chunking, embedding, retrieval, reranking, and provenance contracts. Reuse
+`orbit-vector` and `orbit-search` instead of implementing storage backends. Generation composition
+is not part of the current API.
 
 The current package does not import or depend on `orbit-ai`; it owns the provider-neutral document,
 embedding, and retrieval models and protocols listed above. Provider-specific behavior, credentials,

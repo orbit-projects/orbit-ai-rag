@@ -6,6 +6,8 @@ All notable changes to `orbit-ai-rag` are documented here.
 
 ### Changed
 
+- Remove workspace-specific install instructions and state that generation composition is not part
+  of the current public API.
 - Clarified that generation and provider/storage integrations are deferred and removed the unused
   `orbit-ai` runtime dependency and CI checkout.
 - Point package metadata source, issue, and documentation links to the Orbit Projects repository.
