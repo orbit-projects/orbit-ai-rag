@@ -49,8 +49,7 @@ class CharacterChunker:
         chunk_count = (
             1
             if len(content) <= self.options.chunk_size
-            else 1
-            + (len(content) - self.options.chunk_size + step - 1) // step
+            else 1 + (len(content) - self.options.chunk_size + step - 1) // step
         )
         if chunk_count > _MAX_CHUNKS_PER_DOCUMENT:
             raise ValueError(
