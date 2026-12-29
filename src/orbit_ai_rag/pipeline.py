@@ -28,9 +28,15 @@ from orbit_ai_rag.models import (
     TextEmbedding,
 )
 
+_MAX_CHUNKS_PER_DOCUMENT = 10_000
+
 
 class CharacterChunker:
-    """Split source text into bounded, overlapping character windows."""
+    """Split source text into bounded, overlapping character windows.
+
+    One document may produce at most 10,000 chunks. The limit is checked before creating chunk
+    models so small window settings cannot allocate an unbounded result tuple.
+    """
 
     def __init__(self, options: ChunkingOptions | None = None) -> None:
         """Use validated options or the conservative default window."""
@@ -39,6 +45,18 @@ class CharacterChunker:
     def split(self, document: SourceDocument) -> tuple[DocumentChunk, ...]:
         """Return source-preserving chunks with half-open Unicode character offsets."""
         content = document.content
+        step = self.options.chunk_size - self.options.overlap
+        chunk_count = (
+            1
+            if len(content) <= self.options.chunk_size
+            else 1
+            + (len(content) - self.options.chunk_size + step - 1) // step
+        )
+        if chunk_count > _MAX_CHUNKS_PER_DOCUMENT:
+            raise ValueError(
+                f"Chunking would create more than {_MAX_CHUNKS_PER_DOCUMENT:,} chunks."
+            )
+
         chunks: list[DocumentChunk] = []
         start = 0
         index = 0

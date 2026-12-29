@@ -12,7 +12,8 @@ transport details, and vendor error translation belong in provider adapters.
 
 The current implementation defines bounded `SourceDocument`, `DocumentChunk`, `TextEmbedding`,
 `RetrievalQuery`, `RetrievalHit`, and `RetrievalResult` models. `CharacterChunker` uses half-open
-Python character offsets and explicit overlap. `TextEmbedder`, `Retriever`, and `Reranker` are
+Python character offsets and explicit overlap, and rejects output exceeding 10,000 chunks per
+document before allocating chunk models. `TextEmbedder`, `Retriever`, and `Reranker` are
 structural integration points; no generation pipeline, storage or vendor implementation is bundled.
 
 ## Contract principles

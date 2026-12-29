@@ -46,7 +46,8 @@ for chunk in chunker.split(document):
 ```
 
 Offsets are half-open (`start_offset` is included and `end_offset` is excluded), and metadata and
-document identity are preserved on each chunk. Use an adapter for embeddings and storage.
+document identity are preserved on each chunk. A split is rejected before allocation when it would
+produce more than 10,000 chunks. Use an adapter for embeddings and storage.
 
 ## Development
 

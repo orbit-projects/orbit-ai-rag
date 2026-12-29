@@ -8,6 +8,7 @@ All notable changes to `orbit-ai-rag` are documented here.
 
 - Remove workspace-specific install instructions and state that generation composition is not part
   of the current public API.
+- Reject chunking requests that would produce more than 10,000 chunks for one document.
 - Clarified that generation and provider/storage integrations are deferred and removed the unused
   `orbit-ai` runtime dependency and CI checkout.
 - Point package metadata source, issue, and documentation links to the Orbit Projects repository.
