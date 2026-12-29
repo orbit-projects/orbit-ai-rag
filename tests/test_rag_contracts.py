@@ -57,6 +57,14 @@ def test_chunk_options_reject_overlap_that_prevents_progress() -> None:
         ChunkingOptions(chunk_size=4, overlap=4)
 
 
+def test_character_chunker_rejects_more_than_its_bounded_chunk_count() -> None:
+    document = SourceDocument(document_id="large", content="x" * 10_001)
+    chunker = CharacterChunker(ChunkingOptions(chunk_size=1, overlap=0))
+
+    with pytest.raises(ValueError, match="more than 10,000 chunks"):
+        chunker.split(document)
+
+
 def test_document_chunk_validates_half_open_offsets() -> None:
     with pytest.raises(ValidationError, match="offset span"):
         DocumentChunk(

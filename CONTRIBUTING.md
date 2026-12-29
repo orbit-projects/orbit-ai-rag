@@ -6,10 +6,10 @@ repository's ownership boundary.
 
 ## Development
 
-Use Python 3.11 through 3.14. From the workspace root, install the sibling contracts package and this package's development tools:
+Use Python 3.11 through 3.14. From this repository, install the development tools:
 
 ```bash
-python -m pip install -e ./orbit-ai -e './orbit-ai-rag[dev]'
+python -m pip install -e '.[dev]'
 ```
 
 Then run from this repository:
